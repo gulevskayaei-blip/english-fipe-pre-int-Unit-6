@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comfortaa:wght@400;700&display=swap');
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Patrick Hand', cursive;
@@ -22,10 +18,7 @@
             padding: 20px;
         }
         
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
+        .container { max-width: 900px; margin: 0 auto; }
         
         header {
             text-align: center;
@@ -37,17 +30,8 @@
             border: 3px solid #667eea;
         }
         
-        h1 {
-            font-family: 'Comfortaa', cursive;
-            font-size: 2.5em;
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        .subtitle {
-            font-size: 1.3em;
-            color: #764ba2;
-        }
+        h1 { font-family: 'Comfortaa', cursive; font-size: 2.5em; color: #667eea; margin-bottom: 10px; }
+        .subtitle { font-size: 1.3em; color: #764ba2; }
         
         .section {
             background: rgba(255, 255, 255, 0.98);
@@ -109,14 +93,9 @@
             margin-right: 15px;
         }
         
-        .question-text {
-            font-size: 1.15em;
-            margin-bottom: 10px;
-        }
+        .question-text { font-size: 1.15em; margin-bottom: 10px; }
         
-        .options {
-            margin-left: 45px;
-        }
+        .options { margin-left: 45px; }
         
         .option-label {
             display: inline-block;
@@ -129,28 +108,10 @@
             border: 2px solid transparent;
         }
         
-        .option-label:hover {
-            background: #e2e8f0;
-            transform: scale(1.05);
-        }
-        
-        .option-label.selected {
-            border-color: #667eea;
-            background: #ebf4ff;
-            font-weight: bold;
-        }
-        
-        .option-label.correct {
-            border-color: #22c55e;
-            background: #f0fff4;
-            color: #22543d;
-        }
-        
-        .option-label.incorrect {
-            border-color: #ef4444;
-            background: #fff5f5;
-            color: #742a2a;
-        }
+        .option-label:hover { background: #e2e8f0; transform: scale(1.05); }
+        .option-label.selected { border-color: #667eea; background: #ebf4ff; font-weight: bold; }
+        .option-label.correct { border-color: #22c55e; background: #f0fff4; color: #22543d; }
+        .option-label.incorrect { border-color: #ef4444; background: #fff5f5; color: #742a2a; }
         
         .input-answer {
             width: 100%;
@@ -163,10 +124,7 @@
             transition: border-color 0.3s ease;
         }
         
-        .input-answer:focus {
-            outline: none;
-            border-color: #667eea;
-        }
+        .input-answer:focus { outline: none; border-color: #667eea; }
         
         .input-short {
             width: 200px;
@@ -196,10 +154,7 @@
             box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
         }
         
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
-        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4); }
         
         .feedback {
             margin-top: 10px;
@@ -209,39 +164,12 @@
             display: none;
         }
         
-        .feedback.correct {
-            background: #f0fff4;
-            color: #22543d;
-            border: 2px solid #22c55e;
-            display: block;
-        }
+        .feedback.correct { background: #f0fff4; color: #22543d; border: 2px solid #22c55e; display: block; }
+        .feedback.incorrect { background: #fff5f5; color: #742a2a; border: 2px solid #ef4444; display: block; }
         
-        .feedback.incorrect {
-            background: #fff5f5;
-            color: #742a2a;
-            border: 2px solid #ef4444;
-            display: block;
-        }
-        
-        .conversation {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #e2e8f0;
-        }
-        
-        .conversation-line {
-            margin-bottom: 15px;
-            padding: 10px;
-            background: #f8fafc;
-            border-radius: 8px;
-        }
-        
-        .conversation-speaker {
-            font-weight: bold;
-            color: #667eea;
-            margin-right: 10px;
-        }
+        .conversation { background: white; padding: 20px; border-radius: 10px; border: 2px solid #e2e8f0; }
+        .conversation-line { margin-bottom: 15px; padding: 10px; background: #f8fafc; border-radius: 8px; }
+        .conversation-speaker { font-weight: bold; color: #667eea; margin-right: 10px; }
         
         .progress-container {
             background: rgba(255, 255, 255, 0.95);
@@ -270,50 +198,59 @@
             width: 0%;
         }
         
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 15px;
-            font-size: 1.2em;
-        }
-        
-        .stat-item {
-            text-align: center;
-        }
-        
-        .stat-value {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #667eea;
-        }
+        .stats { display: flex; justify-content: space-around; margin-top: 15px; font-size: 1.2em; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 1.5em; font-weight: bold; color: #667eea; }
         
         .audio-container {
             background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
             border-radius: 12px;
-            padding: 15px;
+            padding: 20px;
             margin: 15px 0;
             border: 2px dashed #667eea;
+            text-align: center;
         }
         
-        .audio-player {
-            width: 100%;
-            border-radius: 8px;
-            height: 45px;
-            margin-top: 10px;
+        .audio-player { width: 100%; border-radius: 8px; height: 50px; margin-top: 15px; }
+        
+        .people-photos {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .person {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .person-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .person-name {
+            font-weight: bold;
+            color: #667eea;
         }
         
         @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8em;
-            }
-            
-            .section {
-                padding: 20px;
-            }
-            
-            .options {
-                margin-left: 0;
-            }
+            h1 { font-size: 1.8em; }
+            .section { padding: 20px; }
+            .options { margin-left: 0; }
         }
     </style>
 </head>
@@ -321,351 +258,335 @@
     <div class="container">
         <header>
             <h1>📚 English File Pre-Intermediate</h1>
-            <p class="subtitle">Unit 6 - All Exercises</p>
+            <p class="subtitle">Unit 6 - Interactive Exercises</p>
         </header>
 
+        <!-- PROGRESS BAR -->
         <div class="progress-container">
             <h2 style="font-family: 'Comfortaa', cursive; color: #764ba2; margin-bottom: 10px;">📊 Your Progress</h2>
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
             <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-value" id="correctCount">0</div>
-                    <div>Correct</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value" id="totalCount">0</div>
-                    <div>Total</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-value" id="percentage">0%</div>
-                    <div>Score</div>
-                </div>
+                <div class="stat-item"><div class="stat-value" id="correctCount">0</div><div>Correct</div></div>
+                <div class="stat-item"><div class="stat-value" id="totalCount">0</div><div>Total</div></div>
+                <div class="stat-item"><div class="stat-value" id="percentage">0%</div><div>Score</div></div>
             </div>
         </div>
 
         <!-- GRAMMAR SECTION -->
         <div class="section">
             <h2 class="section-title">✏️ GRAMMAR</h2>
-            
             <div class="subsection">
                 <div class="subsection-title">Circle a, b, or c.</div>
                 
-                <div class="question-row" id="grammar-1">
+                <div class="question-row" id="g-1">
                     <span class="question-number">1</span>
                     <span class="question-text">She drives _____ than her brother.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-1', 'a')" data-value="a">a) faster</span>
-                        <span class="option-label" onclick="selectOption('grammar-1', 'b')" data-value="b">b) more fast</span>
-                        <span class="option-label" onclick="selectOption('grammar-1', 'c')" data-value="c">c) more fastly</span>
+                        <span class="option-label" onclick="selectOption('g-1', 'a')" data-value="a">a) faster</span>
+                        <span class="option-label" onclick="selectOption('g-1', 'b')" data-value="b">b) more fast</span>
+                        <span class="option-label" onclick="selectOption('g-1', 'c')" data-value="c">c) more fastly</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-1', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-1', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-2">
+                <div class="question-row" id="g-2">
                     <span class="question-number">2</span>
                     <span class="question-text">His new book isn't as good _____ his last one.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-2', 'a')" data-value="a">a) than</span>
-                        <span class="option-label" onclick="selectOption('grammar-2', 'b')" data-value="b">b) that</span>
-                        <span class="option-label" onclick="selectOption('grammar-2', 'c')" data-value="c">c) as</span>
+                        <span class="option-label" onclick="selectOption('g-2', 'a')" data-value="a">a) than</span>
+                        <span class="option-label" onclick="selectOption('g-2', 'b')" data-value="b">b) that</span>
+                        <span class="option-label" onclick="selectOption('g-2', 'c')" data-value="c">c) as</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-2', 'c')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-2', 'c')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-3">
+                <div class="question-row" id="g-3">
                     <span class="question-number">3</span>
                     <span class="question-text">I'm _____ tired this week than I was last week.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-3', 'a')" data-value="a">a) less</span>
-                        <span class="option-label" onclick="selectOption('grammar-3', 'b')" data-value="b">b) as</span>
-                        <span class="option-label" onclick="selectOption('grammar-3', 'c')" data-value="c">c) most</span>
+                        <span class="option-label" onclick="selectOption('g-3', 'a')" data-value="a">a) less</span>
+                        <span class="option-label" onclick="selectOption('g-3', 'b')" data-value="b">b) as</span>
+                        <span class="option-label" onclick="selectOption('g-3', 'c')" data-value="c">c) most</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-3', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-3', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-4">
+                <div class="question-row" id="g-4">
                     <span class="question-number">4</span>
                     <span class="question-text">Friday is _____ day of the week for me.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-4', 'a')" data-value="a">a) the busier</span>
-                        <span class="option-label" onclick="selectOption('grammar-4', 'b')" data-value="b">b) the busiest</span>
-                        <span class="option-label" onclick="selectOption('grammar-4', 'c')" data-value="c">c) the most busy</span>
+                        <span class="option-label" onclick="selectOption('g-4', 'a')" data-value="a">a) the busier</span>
+                        <span class="option-label" onclick="selectOption('g-4', 'b')" data-value="b">b) the busiest</span>
+                        <span class="option-label" onclick="selectOption('g-4', 'c')" data-value="c">c) the most busy</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-4', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-4', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-5">
+                <div class="question-row" id="g-5">
                     <span class="question-number">5</span>
                     <span class="question-text">It's _____ road in the world.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-5', 'a')" data-value="a">a) the more dangerous</span>
-                        <span class="option-label" onclick="selectOption('grammar-5', 'b')" data-value="b">b) most dangerous</span>
-                        <span class="option-label" onclick="selectOption('grammar-5', 'c')" data-value="c">c) the most dangerous</span>
+                        <span class="option-label" onclick="selectOption('g-5', 'a')" data-value="a">a) the more dangerous</span>
+                        <span class="option-label" onclick="selectOption('g-5', 'b')" data-value="b">b) most dangerous</span>
+                        <span class="option-label" onclick="selectOption('g-5', 'c')" data-value="c">c) the most dangerous</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-5', 'c')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-5', 'c')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-6">
+                <div class="question-row" id="g-6">
                     <span class="question-number">6</span>
                     <span class="question-text">It's the hottest country I've _____ been to.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-6', 'a')" data-value="a">a) never</span>
-                        <span class="option-label" onclick="selectOption('grammar-6', 'b')" data-value="b">b) always</span>
-                        <span class="option-label" onclick="selectOption('grammar-6', 'c')" data-value="c">c) ever</span>
+                        <span class="option-label" onclick="selectOption('g-6', 'a')" data-value="a">a) never</span>
+                        <span class="option-label" onclick="selectOption('g-6', 'b')" data-value="b">b) always</span>
+                        <span class="option-label" onclick="selectOption('g-6', 'c')" data-value="c">c) ever</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-6', 'c')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-6', 'c')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-7">
+                <div class="question-row" id="g-7">
                     <span class="question-number">7</span>
                     <span class="question-text">My sister drinks _____ coffee.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-7', 'a')" data-value="a">a) too</span>
-                        <span class="option-label" onclick="selectOption('grammar-7', 'b')" data-value="b">b) too much</span>
-                        <span class="option-label" onclick="selectOption('grammar-7', 'c')" data-value="c">c) too many</span>
+                        <span class="option-label" onclick="selectOption('g-7', 'a')" data-value="a">a) too</span>
+                        <span class="option-label" onclick="selectOption('g-7', 'b')" data-value="b">b) too much</span>
+                        <span class="option-label" onclick="selectOption('g-7', 'c')" data-value="c">c) too many</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-7', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-7', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-8">
+                <div class="question-row" id="g-8">
                     <span class="question-number">8</span>
                     <span class="question-text">These jeans are _____ small. Do you have them one size bigger?</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-8', 'a')" data-value="a">a) too</span>
-                        <span class="option-label" onclick="selectOption('grammar-8', 'b')" data-value="b">b) too much</span>
-                        <span class="option-label" onclick="selectOption('grammar-8', 'c')" data-value="c">c) too many</span>
+                        <span class="option-label" onclick="selectOption('g-8', 'a')" data-value="a">a) too</span>
+                        <span class="option-label" onclick="selectOption('g-8', 'b')" data-value="b">b) too much</span>
+                        <span class="option-label" onclick="selectOption('g-8', 'c')" data-value="c">c) too many</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-8', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-8', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-9">
+                <div class="question-row" id="g-9">
                     <span class="question-number">9</span>
                     <span class="question-text">You haven't spent _____ on your homework.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-9', 'a')" data-value="a">a) time enough</span>
-                        <span class="option-label" onclick="selectOption('grammar-9', 'b')" data-value="b">b) enough time</span>
-                        <span class="option-label" onclick="selectOption('grammar-9', 'c')" data-value="c">c) many time</span>
+                        <span class="option-label" onclick="selectOption('g-9', 'a')" data-value="a">a) time enough</span>
+                        <span class="option-label" onclick="selectOption('g-9', 'b')" data-value="b">b) enough time</span>
+                        <span class="option-label" onclick="selectOption('g-9', 'c')" data-value="c">c) many time</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-9', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-9', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-10">
+                <div class="question-row" id="g-10">
                     <span class="question-number">10</span>
                     <span class="question-text">They're playing really badly. They _____ the match.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-10', 'a')" data-value="a">a) don't win</span>
-                        <span class="option-label" onclick="selectOption('grammar-10', 'b')" data-value="b">b) won't win</span>
-                        <span class="option-label" onclick="selectOption('grammar-10', 'c')" data-value="c">c) won't to win</span>
+                        <span class="option-label" onclick="selectOption('g-10', 'a')" data-value="a">a) don't win</span>
+                        <span class="option-label" onclick="selectOption('g-10', 'b')" data-value="b">b) won't win</span>
+                        <span class="option-label" onclick="selectOption('g-10', 'c')" data-value="c">c) won't to win</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-10', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-10', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-11">
+                <div class="question-row" id="g-11">
                     <span class="question-number">11</span>
                     <span class="question-text">A: My exam is today.<br>B: Don't worry. _____</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-11', 'a')" data-value="a">a) You'll pass</span>
-                        <span class="option-label" onclick="selectOption('grammar-11', 'b')" data-value="b">b) You pass</span>
-                        <span class="option-label" onclick="selectOption('grammar-11', 'c')" data-value="c">c) You're passing</span>
+                        <span class="option-label" onclick="selectOption('g-11', 'a')" data-value="a">a) You'll pass</span>
+                        <span class="option-label" onclick="selectOption('g-11', 'b')" data-value="b">b) You pass</span>
+                        <span class="option-label" onclick="selectOption('g-11', 'c')" data-value="c">c) You're passing</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-11', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-11', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-12">
+                <div class="question-row" id="g-12">
                     <span class="question-number">12</span>
                     <span class="question-text">A: It's cold in here.<br>B: _____ the window.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-12', 'a')" data-value="a">a) I close</span>
-                        <span class="option-label" onclick="selectOption('grammar-12', 'b')" data-value="b">b) I'm closing</span>
-                        <span class="option-label" onclick="selectOption('grammar-12', 'c')" data-value="c">c) I'll close</span>
+                        <span class="option-label" onclick="selectOption('g-12', 'a')" data-value="a">a) I close</span>
+                        <span class="option-label" onclick="selectOption('g-12', 'b')" data-value="b">b) I'm closing</span>
+                        <span class="option-label" onclick="selectOption('g-12', 'c')" data-value="c">c) I'll close</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-12', 'c')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-12', 'c')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-13">
+                <div class="question-row" id="g-13">
                     <span class="question-number">13</span>
                     <span class="question-text">They met for the first time when they _____ in Madrid.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-13', 'a')" data-value="a">a) were living</span>
-                        <span class="option-label" onclick="selectOption('grammar-13', 'b')" data-value="b">b) are living</span>
-                        <span class="option-label" onclick="selectOption('grammar-13', 'c')" data-value="c">c) was living</span>
+                        <span class="option-label" onclick="selectOption('g-13', 'a')" data-value="a">a) were living</span>
+                        <span class="option-label" onclick="selectOption('g-13', 'b')" data-value="b">b) are living</span>
+                        <span class="option-label" onclick="selectOption('g-13', 'c')" data-value="c">c) was living</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-13', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-13', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-14">
+                <div class="question-row" id="g-14">
                     <span class="question-number">14</span>
                     <span class="question-text">A: Have you been to the USA?<br>B: Yes, I _____ to New York last year.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-14', 'a')" data-value="a">a) 've been</span>
-                        <span class="option-label" onclick="selectOption('grammar-14', 'b')" data-value="b">b) went</span>
-                        <span class="option-label" onclick="selectOption('grammar-14', 'c')" data-value="c">c) was going</span>
+                        <span class="option-label" onclick="selectOption('g-14', 'a')" data-value="a">a) 've been</span>
+                        <span class="option-label" onclick="selectOption('g-14', 'b')" data-value="b">b) went</span>
+                        <span class="option-label" onclick="selectOption('g-14', 'c')" data-value="c">c) was going</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-14', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-14', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
 
-                <div class="question-row" id="grammar-15">
+                <div class="question-row" id="g-15">
                     <span class="question-number">15</span>
                     <span class="question-text">A: _____ today?<br>B: No, she's on holiday.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('grammar-15', 'a')" data-value="a">a) Does she work</span>
-                        <span class="option-label" onclick="selectOption('grammar-15', 'b')" data-value="b">b) Is she working</span>
-                        <span class="option-label" onclick="selectOption('grammar-15', 'c')" data-value="c">c) Will she work</span>
+                        <span class="option-label" onclick="selectOption('g-15', 'a')" data-value="a">a) Does she work</span>
+                        <span class="option-label" onclick="selectOption('g-15', 'b')" data-value="b">b) Is she working</span>
+                        <span class="option-label" onclick="selectOption('g-15', 'c')" data-value="c">c) Will she work</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('grammar-15', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('g-15', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
         </div>
 
-        <!-- SPEAKING QUESTIONS -->
+        <!-- SPEAKING QUESTIONS SET 1 -->
         <div class="section">
-            <h2 class="section-title"> Continue with questions 2-8</h2>
-            
+            <h2 class="section-title">️ Speaking Practice Set 1</h2>
             <div class="subsection">
-                <div class="question-row" id="speak1-1">
+                <div class="subsection-title">Continue with questions 2–8.</div>
+                
+                <div class="question-row" id="sp1-1">
                     <span class="question-number">1</span>
                     <span class="question-text">What do you usually have for breakfast?</span>
-                    <input type="text" class="input-answer" id="speak1-1-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-1-input', '', 'speak1-1')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-1-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-1-input', '', 'sp1-1')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-2">
+                <div class="question-row" id="sp1-2">
                     <span class="question-number">2</span>
                     <span class="question-text">Are you studying for an exam at the moment?</span>
-                    <input type="text" class="input-answer" id="speak1-2-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-2-input', '', 'speak1-2')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-2-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-2-input', '', 'sp1-2')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-3">
+                <div class="question-row" id="sp1-3">
                     <span class="question-number">3</span>
                     <span class="question-text">Where did you go on holiday last year?</span>
-                    <input type="text" class="input-answer" id="speak1-3-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-3-input', '', 'speak1-3')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-3-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-3-input', '', 'sp1-3')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-4">
+                <div class="question-row" id="sp1-4">
                     <span class="question-number">4</span>
                     <span class="question-text">Where were you at ten o'clock last night? What were you doing?</span>
-                    <input type="text" class="input-answer" id="speak1-4-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-4-input', '', 'speak1-4')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-4-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-4-input', '', 'sp1-4')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-5">
+                <div class="question-row" id="sp1-5">
                     <span class="question-number">5</span>
                     <span class="question-text">Have you ever broken a bone?</span>
-                    <input type="text" class="input-answer" id="speak1-5-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-5-input', '', 'speak1-5')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-5-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-5-input', '', 'sp1-5')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-6">
+                <div class="question-row" id="sp1-6">
                     <span class="question-number">6</span>
                     <span class="question-text">What are you going to do next summer?</span>
-                    <input type="text" class="input-answer" id="speak1-6-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-6-input', '', 'speak1-6')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-6-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-6-input', '', 'sp1-6')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-7">
+                <div class="question-row" id="sp1-7">
                     <span class="question-number">7</span>
                     <span class="question-text">What do you think the weather will be like tomorrow?</span>
-                    <input type="text" class="input-answer" id="speak1-7-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-7-input', '', 'speak1-7')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-7-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-7-input', '', 'sp1-7')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak1-8">
+                <div class="question-row" id="sp1-8">
                     <span class="question-number">8</span>
                     <span class="question-text">What are you doing tonight?</span>
-                    <input type="text" class="input-answer" id="speak1-8-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak1-8-input', '', 'speak1-8')">Check</button>
+                    <input type="text" class="input-answer" id="sp1-8-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp1-8-input', '', 'sp1-8')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
+        </div>
 
+        <!-- SPEAKING QUESTIONS SET 2 -->
+        <div class="section">
+            <h2 class="section-title">🗣️ Speaking Practice Set 2</h2>
             <div class="subsection">
-                <div class="question-row" id="speak2-1">
+                <div class="subsection-title">Continue with questions 2–8.</div>
+                
+                <div class="question-row" id="sp2-1">
                     <span class="question-number">1</span>
                     <span class="question-text">What languages can you speak?</span>
-                    <input type="text" class="input-answer" id="speak2-1-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-1-input', '', 'speak2-1')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-1-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-1-input', '', 'sp2-1')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-2">
+                <div class="question-row" id="sp2-2">
                     <span class="question-number">2</span>
                     <span class="question-text">Are you watching any TV series at the moment?</span>
-                    <input type="text" class="input-answer" id="speak2-2-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-2-input', '', 'speak2-2')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-2-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-2-input', '', 'sp2-2')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-3">
+                <div class="question-row" id="sp2-3">
                     <span class="question-number">3</span>
                     <span class="question-text">What did you do last summer?</span>
-                    <input type="text" class="input-answer" id="speak2-3-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-3-input', '', 'speak2-3')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-3-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-3-input', '', 'sp2-3')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-4">
+                <div class="question-row" id="sp2-4">
                     <span class="question-number">4</span>
                     <span class="question-text">What were you wearing the last time you came to class?</span>
-                    <input type="text" class="input-answer" id="speak2-4-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-4-input', '', 'speak2-4')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-4-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-4-input', '', 'sp2-4')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-5">
+                <div class="question-row" id="sp2-5">
                     <span class="question-number">5</span>
                     <span class="question-text">Have you been to the cinema recently?</span>
-                    <input type="text" class="input-answer" id="speak2-5-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-5-input', '', 'speak2-5')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-5-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-5-input', '', 'sp2-5')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-6">
+                <div class="question-row" id="sp2-6">
                     <span class="question-number">6</span>
                     <span class="question-text">What are you going to do next weekend?</span>
-                    <input type="text" class="input-answer" id="speak2-6-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-6-input', '', 'speak2-6')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-6-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-6-input', '', 'sp2-6')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-7">
+                <div class="question-row" id="sp2-7">
                     <span class="question-number">7</span>
                     <span class="question-text">Who do you think will win the next football World Cup?</span>
-                    <input type="text" class="input-answer" id="speak2-7-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-7-input', '', 'speak2-7')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-7-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-7-input', '', 'sp2-7')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="speak2-8">
+                <div class="question-row" id="sp2-8">
                     <span class="question-number">8</span>
                     <span class="question-text">Are you going to a concert or a sporting event soon?</span>
-                    <input type="text" class="input-answer" id="speak2-8-input" placeholder="Your answer...">
-                    <button class="btn" onclick="checkTextAnswer('speak2-8-input', '', 'speak2-8')">Check</button>
+                    <input type="text" class="input-answer" id="sp2-8-input" placeholder="Type your answer...">
+                    <button class="btn" onclick="checkTextAnswer('sp2-8-input', '', 'sp2-8')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
@@ -673,83 +594,74 @@
 
         <!-- 6C SECTION -->
         <div class="section">
-            <h2 class="section-title">📝 6C</h2>
+            <h2 class="section-title"> 6C Exercises</h2>
             
             <div class="subsection">
                 <div class="subsection-title">a Complete the questions with one word.</div>
-                
                 <div class="question-row" style="background: #f0fff4; border: 2px solid #22c55e;">
-                    <span class="question-text">I didn't see you last week. <strong style="color: #22c55e;">Were</strong> you ill?</span>
+                    <span class="question-text">Example: I didn't see you last week. <strong style="color: #22c55e;">Were</strong> you ill?</span>
                 </div>
 
                 <div class="question-row" id="6c-a-1">
                     <span class="question-number">1</span>
                     <span class="question-text">_____ you often remember your dreams?</span>
-                    <input type="text" class="input-short" id="6c-a-1-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-1-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-1-input', 'do', '6c-a-1')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-2">
                     <span class="question-number">2</span>
                     <span class="question-text">_____ you watch the match last night?</span>
-                    <input type="text" class="input-short" id="6c-a-2-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-2-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-2-input', 'did', '6c-a-2')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-3">
                     <span class="question-number">3</span>
                     <span class="question-text">Who do you think _____ win the election next year?</span>
-                    <input type="text" class="input-short" id="6c-a-3-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-3-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-3-input', 'will', '6c-a-3')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-4">
                     <span class="question-number">4</span>
                     <span class="question-text">_____ you been to the supermarket?</span>
-                    <input type="text" class="input-short" id="6c-a-4-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-4-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-4-input', 'have', '6c-a-4')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-5">
                     <span class="question-number">5</span>
                     <span class="question-text">_____ your brother like rock music?</span>
-                    <input type="text" class="input-short" id="6c-a-5-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-5-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-5-input', 'does', '6c-a-5')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-6">
                     <span class="question-number">6</span>
                     <span class="question-text">What _____ you going to watch on TV tonight?</span>
-                    <input type="text" class="input-short" id="6c-a-6-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-6-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-6-input', 'are', '6c-a-6')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-7">
                     <span class="question-number">7</span>
                     <span class="question-text">_____ it snowing when you left?</span>
-                    <input type="text" class="input-short" id="6c-a-7-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-7-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-7-input', 'was', '6c-a-7')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-8">
                     <span class="question-number">8</span>
                     <span class="question-text">_____ you at the party last night?</span>
-                    <input type="text" class="input-short" id="6c-a-8-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-8-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-8-input', 'were', '6c-a-8')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
                 <div class="question-row" id="6c-a-9">
                     <span class="question-number">9</span>
                     <span class="question-text">_____ the film finished yet?</span>
-                    <input type="text" class="input-short" id="6c-a-9-input" style="width: 150px;">
+                    <input type="text" class="input-short" id="6c-a-9-input">
                     <button class="btn" onclick="checkTextAnswer('6c-a-9-input', 'has', '6c-a-9')">Check</button>
                     <div class="feedback"></div>
                 </div>
@@ -757,7 +669,6 @@
 
             <div class="subsection">
                 <div class="subsection-title">b Read the conversation. Put the verb in the correct form.</div>
-                
                 <div class="conversation">
                     <div class="conversation-line">
                         <span class="conversation-speaker">A</span>
@@ -765,54 +676,54 @@
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">B</span>
-                        We <input type="text" class="input-short" id="6c-b-1-input" style="width: 200px;"> dinner with Jack and Mary. (have)
+                        We <input type="text" class="input-short" id="6c-b-1-input"> dinner with Jack and Mary. (have)
                         <button class="btn" onclick="checkTextAnswer('6c-b-1-input', 'are having', '6c-b-1')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">A</span>
-                        But we <input type="text" class="input-short" id="6c-b-2-input" style="width: 200px;"> dinner with them last week! (have)
+                        But we <input type="text" class="input-short" id="6c-b-2-input"> dinner with them last week! (have)
                         <button class="btn" onclick="checkTextAnswer('6c-b-2-input', 'had', '6c-b-2')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">B</span>
-                        Yes, but they <input type="text" class="input-short" id="6c-b-3-input" style="width: 200px;"> to tell us some good news. (want)
+                        Yes, but they <input type="text" class="input-short" id="6c-b-3-input"> to tell us some good news. (want)
                         <button class="btn" onclick="checkTextAnswer('6c-b-3-input', 'wanted', '6c-b-3')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">A</span>
-                        Oh, OK then. <input type="text" class="input-short" id="6c-b-4-input" style="width: 200px;"> I <input type="text" class="input-short" id="6c-b-4b-input" style="width: 150px;"> some champagne? (buy)
-                        <button class="btn" onclick="checkTextAnswer('6c-b-4-input', 'shall', '6c-b-4')">Check</button>
+                        Oh, OK then. <input type="text" class="input-short" id="6c-b-4-input"> I <input type="text" class="input-short" id="6c-b-4b-input"> some champagne? (buy)
+                        <button class="btn" onclick="checkTwoInputs('6c-b-4-input', '6c-b-4b-input', 'shall', 'buy', '6c-b-4')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">B</span>
-                        It's eight o'clock! Where <input type="text" class="input-short" id="6c-b-5-input" style="width: 150px;"> you <input type="text" class="input-short" id="6c-b-5b-input" style="width: 100px;">? (be)
+                        It's eight o'clock! Where <input type="text" class="input-short" id="6c-b-5-input"> you <input type="text" class="input-short" id="6c-b-5b-input">? (be)
                         <button class="btn" onclick="checkTwoInputs('6c-b-5-input', '6c-b-5b-input', 'have', 'been', '6c-b-5')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">A</span>
-                        I'm sorry. When I <input type="text" class="input-short" id="6c-b-6-input" style="width: 150px;"> home I <input type="text" class="input-short" id="6c-b-6b-input" style="width: 150px;"> to buy the champagne. (walk, decide)
+                        I'm sorry. When I <input type="text" class="input-short" id="6c-b-6-input"> home I <input type="text" class="input-short" id="6c-b-6b-input"> to buy the champagne. (walk, decide)
                         <button class="btn" onclick="checkTwoInputs('6c-b-6-input', '6c-b-6b-input', 'was walking', 'decided', '6c-b-6')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
-                        And then I <input type="text" class="input-short" id="6c-b-7-input" style="width: 200px;"> Mark in the shop... (see)
+                        And then I <input type="text" class="input-short" id="6c-b-7-input"> Mark in the shop... (see)
                         <button class="btn" onclick="checkTextAnswer('6c-b-7-input', 'saw', '6c-b-7')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">B</span>
-                        Well, hurry up. We <input type="text" class="input-short" id="6c-b-8-input" style="width: 200px;"> late! (be)
+                        Well, hurry up. We <input type="text" class="input-short" id="6c-b-8-input"> late! (be)
                         <button class="btn" onclick="checkTextAnswer('6c-b-8-input', 'are going to be', '6c-b-8')">Check</button>
                         <div class="feedback"></div>
                     </div>
                     <div class="conversation-line">
                         <span class="conversation-speaker">A</span>
-                        It's OK. I <input type="text" class="input-short" id="6c-b-9-input" style="width: 200px;"> a taxi and I <input type="text" class="input-short" id="6c-b-9b-input" style="width: 150px;"> ready in five minutes. (already book, be)
+                        It's OK. I <input type="text" class="input-short" id="6c-b-9-input"> a taxi and I <input type="text" class="input-short" id="6c-b-9b-input"> ready in five minutes. (already book, be)
                         <button class="btn" onclick="checkTwoInputs('6c-b-9-input', '6c-b-9b-input', 'have already booked', 'will be', '6c-b-9')">Check</button>
                         <div class="feedback"></div>
                     </div>
@@ -827,58 +738,54 @@
             <div class="subsection">
                 <div class="subsection-title">a Circle the correct verb or phrase.</div>
                 
-                <div class="question-row" id="vocab-a-1">
+                <div class="question-row" id="v-a-1">
                     <span class="question-number">1</span>
                     <span class="question-text">Two-third / Two-thirds of adults wear glasses.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('vocab-a-1', 'a')" data-value="a">Two-third</span>
-                        <span class="option-label" onclick="selectOption('vocab-a-1', 'b')" data-value="b">Two-thirds</span>
+                        <span class="option-label" onclick="selectOption('v-a-1', 'a')" data-value="a">Two-third</span>
+                        <span class="option-label" onclick="selectOption('v-a-1', 'b')" data-value="b">Two-thirds</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('vocab-a-1', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('v-a-1', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-a-2">
+                <div class="question-row" id="v-a-2">
                     <span class="question-number">2</span>
                     <span class="question-text">There are five hundred fifty / five hundred and fifty students here.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('vocab-a-2', 'a')" data-value="a">five hundred fifty</span>
-                        <span class="option-label" onclick="selectOption('vocab-a-2', 'b')" data-value="b">five hundred and fifty</span>
+                        <span class="option-label" onclick="selectOption('v-a-2', 'a')" data-value="a">five hundred fifty</span>
+                        <span class="option-label" onclick="selectOption('v-a-2', 'b')" data-value="b">five hundred and fifty</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('vocab-a-2', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('v-a-2', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-a-3">
+                <div class="question-row" id="v-a-3">
                     <span class="question-number">3</span>
                     <span class="question-text">Can you borrow / lend me 50 euros?</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('vocab-a-3', 'a')" data-value="a">borrow</span>
-                        <span class="option-label" onclick="selectOption('vocab-a-3', 'b')" data-value="b">lend</span>
+                        <span class="option-label" onclick="selectOption('v-a-3', 'a')" data-value="a">borrow</span>
+                        <span class="option-label" onclick="selectOption('v-a-3', 'b')" data-value="b">lend</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('vocab-a-3', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('v-a-3', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-a-4">
+                <div class="question-row" id="v-a-4">
                     <span class="question-number">4</span>
                     <span class="question-text">I'm leaving tonight and I'm coming / coming back on Friday.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('vocab-a-4', 'a')" data-value="a">coming</span>
-                        <span class="option-label" onclick="selectOption('vocab-a-4', 'b')" data-value="b">coming back</span>
+                        <span class="option-label" onclick="selectOption('v-a-4', 'a')" data-value="a">coming</span>
+                        <span class="option-label" onclick="selectOption('v-a-4', 'b')" data-value="b">coming back</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('vocab-a-4', 'b')">Check</button>
+                    <button class="btn" onclick="checkAnswer('v-a-4', 'b')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-a-5">
+                <div class="question-row" id="v-a-5">
                     <span class="question-number">5</span>
                     <span class="question-text">This is Ben. He's teaching / learning me to play the piano.</span>
                     <div class="options">
-                        <span class="option-label" onclick="selectOption('vocab-a-5', 'a')" data-value="a">teaching</span>
-                        <span class="option-label" onclick="selectOption('vocab-a-5', 'b')" data-value="b">learning</span>
+                        <span class="option-label" onclick="selectOption('v-a-5', 'a')" data-value="a">teaching</span>
+                        <span class="option-label" onclick="selectOption('v-a-5', 'b')" data-value="b">learning</span>
                     </div>
-                    <button class="btn" onclick="checkAnswer('vocab-a-5', 'a')">Check</button>
+                    <button class="btn" onclick="checkAnswer('v-a-5', 'a')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
@@ -886,43 +793,39 @@
             <div class="subsection">
                 <div class="subsection-title">b Write the opposite verb.</div>
                 
-                <div class="question-row" id="vocab-b-1">
+                <div class="question-row" id="v-b-1">
                     <span class="question-number">1</span>
                     <span class="question-text">buy → </span>
-                    <input type="text" class="input-short" id="vocab-b-1-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-b-1-input', 'sell', 'vocab-b-1')">Check</button>
+                    <input type="text" class="input-short" id="v-b-1-input">
+                    <button class="btn" onclick="checkTextAnswer('v-b-1-input', 'sell', 'v-b-1')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-b-2">
+                <div class="question-row" id="v-b-2">
                     <span class="question-number">2</span>
                     <span class="question-text">push → </span>
-                    <input type="text" class="input-short" id="vocab-b-2-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-b-2-input', 'pull', 'vocab-b-2')">Check</button>
+                    <input type="text" class="input-short" id="v-b-2-input">
+                    <button class="btn" onclick="checkTextAnswer('v-b-2-input', 'pull', 'v-b-2')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-b-3">
+                <div class="question-row" id="v-b-3">
                     <span class="question-number">3</span>
                     <span class="question-text">remember → </span>
-                    <input type="text" class="input-short" id="vocab-b-3-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-b-3-input', 'forget', 'vocab-b-3')">Check</button>
+                    <input type="text" class="input-short" id="v-b-3-input">
+                    <button class="btn" onclick="checkTextAnswer('v-b-3-input', 'forget', 'v-b-3')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-b-4">
+                <div class="question-row" id="v-b-4">
                     <span class="question-number">4</span>
                     <span class="question-text">pass → </span>
-                    <input type="text" class="input-short" id="vocab-b-4-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-b-4-input', 'fail', 'vocab-b-4')">Check</button>
+                    <input type="text" class="input-short" id="v-b-4-input">
+                    <button class="btn" onclick="checkTextAnswer('v-b-4-input', 'fail', 'v-b-4')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-b-5">
+                <div class="question-row" id="v-b-5">
                     <span class="question-number">5</span>
                     <span class="question-text">find → </span>
-                    <input type="text" class="input-short" id="vocab-b-5-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-b-5-input', 'lose', 'vocab-b-5')">Check</button>
+                    <input type="text" class="input-short" id="v-b-5-input">
+                    <button class="btn" onclick="checkTextAnswer('v-b-5-input', 'lose', 'v-b-5')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
@@ -930,101 +833,177 @@
             <div class="subsection">
                 <div class="subsection-title">c Write words for the definitions.</div>
                 
-                <div class="question-row" id="vocab-c-1">
+                <div class="question-row" id="v-c-1">
                     <span class="question-number">1</span>
                     <span class="question-text">cr_____ (adj) full of people or things</span>
-                    <input type="text" class="input-short" id="vocab-c-1-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-1-input', 'crowded', 'vocab-c-1')">Check</button>
+                    <input type="text" class="input-short" id="v-c-1-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-1-input', 'crowded', 'v-c-1')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-2">
+                <div class="question-row" id="v-c-2">
                     <span class="question-number">2</span>
                     <span class="question-text">s_____ (adj) opposite of dangerous</span>
-                    <input type="text" class="input-short" id="vocab-c-2-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-2-input', 'safe', 'vocab-c-2')">Check</button>
+                    <input type="text" class="input-short" id="v-c-2-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-2-input', 'safe', 'v-c-2')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-3">
+                <div class="question-row" id="v-c-3">
                     <span class="question-number">3</span>
                     <span class="question-text">n_____ (adj) opposite of quiet (for a place)</span>
-                    <input type="text" class="input-short" id="vocab-c-3-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-3-input', 'noisy', 'vocab-c-3')">Check</button>
+                    <input type="text" class="input-short" id="v-c-3-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-3-input', 'noisy', 'v-c-3')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-4">
+                <div class="question-row" id="v-c-4">
                     <span class="question-number">4</span>
                     <span class="question-text">s_____ (adj, noun) opposite of north</span>
-                    <input type="text" class="input-short" id="vocab-c-4-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-4-input', 'south', 'vocab-c-4')">Check</button>
+                    <input type="text" class="input-short" id="v-c-4-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-4-input', 'south', 'v-c-4')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-5">
+                <div class="question-row" id="v-c-5">
                     <span class="question-number">5</span>
                     <span class="question-text">m_____ (noun) a building where you can see old things</span>
-                    <input type="text" class="input-short" id="vocab-c-5-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-5-input', 'museum', 'vocab-c-5')">Check</button>
+                    <input type="text" class="input-short" id="v-c-5-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-5-input', 'museum', 'v-c-5')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-6">
+                <div class="question-row" id="v-c-6">
                     <span class="question-number">6</span>
                     <span class="question-text">p_____ (noun) the place where a king or queen lives</span>
-                    <input type="text" class="input-short" id="vocab-c-6-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-6-input', 'palace', 'vocab-c-6')">Check</button>
+                    <input type="text" class="input-short" id="v-c-6-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-6-input', 'palace', 'v-c-6')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-7">
+                <div class="question-row" id="v-c-7">
                     <span class="question-number">7</span>
                     <span class="question-text">h_____ (noun) a place on the coast where ships stop</span>
-                    <input type="text" class="input-short" id="vocab-c-7-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-7-input', 'harbour', 'vocab-c-7')">Check</button>
+                    <input type="text" class="input-short" id="v-c-7-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-7-input', 'harbour', 'v-c-7')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-8">
+                <div class="question-row" id="v-c-8">
                     <span class="question-number">8</span>
                     <span class="question-text">b_____ (noun) you have 206 of these in your body</span>
-                    <input type="text" class="input-short" id="vocab-c-8-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-8-input', 'bones', 'vocab-c-8')">Check</button>
+                    <input type="text" class="input-short" id="v-c-8-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-8-input', 'bones', 'v-c-8')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-9">
+                <div class="question-row" id="v-c-9">
                     <span class="question-number">9</span>
                     <span class="question-text">h_____ (noun) the organ which sends blood round your body</span>
-                    <input type="text" class="input-short" id="vocab-c-9-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-9-input', 'heart', 'vocab-c-9')">Check</button>
+                    <input type="text" class="input-short" id="v-c-9-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-9-input', 'heart', 'v-c-9')">Check</button>
                     <div class="feedback"></div>
                 </div>
-
-                <div class="question-row" id="vocab-c-10">
+                <div class="question-row" id="v-c-10">
                     <span class="question-number">10</span>
                     <span class="question-text">d_____ (noun) another word for illness</span>
-                    <input type="text" class="input-short" id="vocab-c-10-input" style="width: 200px;">
-                    <button class="btn" onclick="checkTextAnswer('vocab-c-10-input', 'disease', 'vocab-c-10')">Check</button>
+                    <input type="text" class="input-short" id="v-c-10-input">
+                    <button class="btn" onclick="checkTextAnswer('v-c-10-input', 'disease', 'v-c-10')">Check</button>
                     <div class="feedback"></div>
                 </div>
             </div>
         </div>
 
-        <!-- LISTENING SECTION -->
+        <!-- LISTENING SECTION 6.21 -->
         <div class="section">
             <h2 class="section-title">🎧 LISTENING 6.21</h2>
             
             <div class="audio-container">
-                <h3 style="margin-bottom: 15px; color: #667eea;"> Audio Exercise</h3>
-                <p style="margin-bottom: 15px;">Put the file <strong>EF4e_PreintSB_6.21.mp3</strong> in the same folder as this HTML file.</p>
+                <h3 style="margin-bottom: 15px; color: #667eea;"> Watch or listen and answer the questions.</h3>
                 <audio controls class="audio-player" id="audio-main">
                     <source src="EF4e_PreintSB_6.21.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
+                    Your browser does not support the audio element. Please ensure the file <strong>EF4e_PreintSB_6.21.mp3</strong> is in the same folder.
                 </audio>
             </div>
+
+            <div class="people-photos">
+                <div class="person">
+                    <div class="person-number">1</div>
+                    <div class="person-name">Katelyn</div>
+                </div>
+                <div class="person">
+                    <div class="person-number">2</div>
+                    <div class="person-name">Susie</div>
+                </div>
+                <div class="person">
+                    <div class="person-number">3</div>
+                    <div class="person-name">Anna</div>
+                </div>
+                <div class="person">
+                    <div class="person-number">4</div>
+                    <div class="person-name">Laura</div>
+                </div>
+                <div class="person">
+                    <div class="person-number">5</div>
+                    <div class="person-name">Paula</div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="question-row" id="lis-1">
+                    <span class="question-number">1</span>
+                    <span class="question-text">Katelyn has more free time than three years ago because she _____.</span>
+                    <div class="options">
+                        <span class="option-label" onclick="selectOption('lis-1', 'a')" data-value="a">a) has started college</span>
+                        <span class="option-label" onclick="selectOption('lis-1', 'b')" data-value="b">b) only works during the day</span>
+                        <span class="option-label" onclick="selectOption('lis-1', 'c')" data-value="c">c) doesn't have a full-time job</span>
+                    </div>
+                    <button class="btn" onclick="checkAnswer('lis-1', 'c')">Check</button>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-row" id="lis-2">
+                    <span class="question-number">2</span>
+                    <span class="question-text">Susie likes Athens because of _____.</span>
+                    <div class="options">
+                        <span class="option-label" onclick="selectOption('lis-2', 'a')" data-value="a">a) the people and the weather</span>
+                        <span class="option-label" onclick="selectOption('lis-2', 'b')" data-value="b">b) the cafés and restaurants</span>
+                        <span class="option-label" onclick="selectOption('lis-2', 'c')" data-value="c">c) the monuments</span>
+                    </div>
+                    <button class="btn" onclick="checkAnswer('lis-2', 'a')">Check</button>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-row" id="lis-3">
+                    <span class="question-number">3</span>
+                    <span class="question-text">Anna is trying to drink _____.</span>
+                    <div class="options">
+                        <span class="option-label" onclick="selectOption('lis-3', 'a')" data-value="a">a) less coffee</span>
+                        <span class="option-label" onclick="selectOption('lis-3', 'b')" data-value="b">b) more juice</span>
+                        <span class="option-label" onclick="selectOption('lis-3', 'c')" data-value="c">c) more water</span>
+                    </div>
+                    <button class="btn" onclick="checkAnswer('lis-3', 'c')">Check</button>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-row" id="lis-4">
+                    <span class="question-number">4</span>
+                    <span class="question-text">Laura describes herself as _____.</span>
+                    <div class="options">
+                        <span class="option-label" onclick="selectOption('lis-4', 'a')" data-value="a">a) more an optimist than a pessimist</span>
+                        <span class="option-label" onclick="selectOption('lis-4', 'b')" data-value="b">b) more a pessimist than an optimist</span>
+                        <span class="option-label" onclick="selectOption('lis-4', 'c')" data-value="c">c) a realist but also an optimist</span>
+                    </div>
+                    <button class="btn" onclick="checkAnswer('lis-4', 'c')">Check</button>
+                    <div class="feedback"></div>
+                </div>
+
+                <div class="question-row" id="lis-5">
+                    <span class="question-number">5</span>
+                    <span class="question-text">Paula often dreams about a teacher that _____.</span>
+                    <div class="options">
+                        <span class="option-label" onclick="selectOption('lis-5', 'a')" data-value="a">a) she didn't like</span>
+                        <span class="option-label" onclick="selectOption('lis-5', 'b')" data-value="b">b) taught her at university</span>
+                        <span class="option-label" onclick="selectOption('lis-5', 'c')" data-value="c">c) helped her to pass her A levels</span>
+                    </div>
+                    <button class="btn" onclick="checkAnswer('lis-5', 'a')">Check</button>
+                    <div class="feedback"></div>
+                </div>
+            </div>
         </div>
+
     </div>
 
     <script>
@@ -1033,15 +1012,14 @@
         const answeredQuestions = new Set();
 
         function countTotalQuestions() {
-            const questions = document.querySelectorAll('.question-row');
-            totalQuestions = questions.length;
+            const rows = document.querySelectorAll('.question-row');
+            totalQuestions = rows.length;
             document.getElementById('totalCount').textContent = totalQuestions;
         }
 
         function selectOption(questionId, value) {
             const question = document.getElementById(questionId);
             const options = question.querySelectorAll('.option-label');
-            
             options.forEach(opt => {
                 opt.classList.remove('selected');
                 if (opt.dataset.value === value) {
@@ -1059,7 +1037,7 @@
             const selectedOption = question.querySelector('.option-label.selected');
             
             if (!selectedOption) {
-                feedback.textContent = '⚠️ Please select an answer!';
+                feedback.textContent = '⚠️ Please select an option first!';
                 feedback.className = 'feedback incorrect';
                 return;
             }
@@ -1097,18 +1075,23 @@
             const userAnswer = input.value.trim().toLowerCase();
             
             if (!userAnswer) {
-                feedback.textContent = '⚠️ Please enter an answer!';
+                feedback.textContent = '⚠️ Please type an answer!';
                 feedback.className = 'feedback incorrect';
                 return;
             }
             
-            if (correctAnswer === '' || userAnswer === correctAnswer.toLowerCase()) {
-                feedback.textContent = correctAnswer === '' ? '✅ Answer saved!' : '✅ Correct! Well done!';
+            if (correctAnswer === '') {
+                feedback.textContent = '✅ Answer recorded! Good job.';
                 feedback.className = 'feedback correct';
                 input.style.borderColor = '#22c55e';
-                if (correctAnswer !== '') correctAnswers++;
+                correctAnswers++;
+            } else if (userAnswer === correctAnswer.toLowerCase()) {
+                feedback.textContent = '✅ Correct!';
+                feedback.className = 'feedback correct';
+                input.style.borderColor = '#22c55e';
+                correctAnswers++;
             } else {
-                feedback.textContent = ` Incorrect. The correct answer is: "${correctAnswer}"`;
+                feedback.textContent = `❌ Incorrect. The answer is: "${correctAnswer}"`;
                 feedback.className = 'feedback incorrect';
                 input.style.borderColor = '#ef4444';
             }
@@ -1117,34 +1100,34 @@
             updateProgress();
         }
 
-        function checkTwoInputs(inputId1, inputId2, correctAnswer1, correctAnswer2, questionId) {
+        function checkTwoInputs(id1, id2, ans1, ans2, questionId) {
             if (answeredQuestions.has(questionId)) return;
             
-            const input1 = document.getElementById(inputId1);
-            const input2 = document.getElementById(inputId2);
+            const inp1 = document.getElementById(id1);
+            const inp2 = document.getElementById(id2);
             const question = document.getElementById(questionId);
             const feedback = question.querySelector('.feedback');
             
-            const userAnswer1 = input1.value.trim().toLowerCase();
-            const userAnswer2 = input2.value.trim().toLowerCase();
+            const val1 = inp1.value.trim().toLowerCase();
+            const val2 = inp2.value.trim().toLowerCase();
             
-            if (!userAnswer1 || !userAnswer2) {
-                feedback.textContent = '⚠️ Please enter both answers!';
+            if (!val1 || !val2) {
+                feedback.textContent = '⚠️ Fill in both blanks!';
                 feedback.className = 'feedback incorrect';
                 return;
             }
             
-            if (userAnswer1 === correctAnswer1.toLowerCase() && userAnswer2 === correctAnswer2.toLowerCase()) {
-                feedback.textContent = '✅ Correct! Well done!';
+            if (val1 === ans1.toLowerCase() && val2 === ans2.toLowerCase()) {
+                feedback.textContent = '✅ Correct!';
                 feedback.className = 'feedback correct';
-                input1.style.borderColor = '#22c55e';
-                input2.style.borderColor = '#22c55e';
+                inp1.style.borderColor = '#22c55e';
+                inp2.style.borderColor = '#22c55e';
                 correctAnswers++;
             } else {
-                feedback.textContent = `❌ Incorrect. The correct answers are: "${correctAnswer1}" and "${correctAnswer2}"`;
+                feedback.textContent = `❌ Incorrect. Answers: "${ans1}", "${ans2}"`;
                 feedback.className = 'feedback incorrect';
-                input1.style.borderColor = '#ef4444';
-                input2.style.borderColor = '#ef4444';
+                inp1.style.borderColor = '#ef4444';
+                inp2.style.borderColor = '#ef4444';
             }
             
             answeredQuestions.add(questionId);
@@ -1153,16 +1136,12 @@
 
         function updateProgress() {
             const percentage = Math.round((correctAnswers / totalQuestions) * 100);
-            const progressFill = document.getElementById('progressFill');
-            
-            progressFill.style.width = percentage + '%';
+            document.getElementById('progressFill').style.width = percentage + '%';
             document.getElementById('correctCount').textContent = correctAnswers;
             document.getElementById('percentage').textContent = percentage + '%';
         }
 
-        window.addEventListener('load', function() {
-            countTotalQuestions();
-        });
+        window.addEventListener('load', countTotalQuestions);
     </script>
 </body>
 </html>
