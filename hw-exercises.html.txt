@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Practice - Grammar & Vocabulary</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comfortaa:wght@400;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #2d3748;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid #667eea;
+        }
+        
+        h1 { font-family: 'Comfortaa', cursive; font-size: 2.5em; color: #667eea; margin-bottom: 10px; }
+        .subtitle { font-size: 1.3em; color: #764ba2; }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 3px dashed #667eea;
+        }
+        
+        .section-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2em;
+            color: #22c55e;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dialogue-box {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .dialogue-line {
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+        
+        .speaker {
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 10px;
+        }
+        
+        .blank {
+            display: inline-block;
+            min-width: 150px;
+            border-bottom: 2px solid #667eea;
+            margin: 0 5px;
+            padding: 0 5px;
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1em;
+            margin-top: 10px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-answer:focus { outline: none; border-color: #667eea; }
+        
+        .input-short {
+            width: 200px;
+            display: inline-block;
+            border-bottom: 2px solid #667eea;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            background: transparent;
+            padding: 5px;
+            margin: 0 5px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1em;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4); }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct { background: #f0fff4; color: #22543d; border: 2px solid #22c55e; display: block; }
+        .feedback.incorrect { background: #fff5f5; color: #742a2a; border: 2px solid #ef4444; display: block; }
+        
+        .progress-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 3px solid #667eea;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+            border: 2px solid #667eea;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e 0%, #667eea 100%);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        .stats { display: flex; justify-content: space-around; margin-top: 15px; font-size: 1.2em; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 1.5em; font-weight: bold; color: #667eea; }
+        
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .sentence-row {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .bold-word {
+            font-weight: bold;
+            color: #667eea;
+            background: #ebf4ff;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 English Practice</h1>
+            <p class="subtitle">Grammar & Vocabulary Exercises</p>
+        </header>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <h2 style="font-family: 'Comfortaa', cursive; color: #764ba2; margin-bottom: 10px;">📊 Your Progress</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats">
+                <div class="stat-item"><div class="stat-value" id="correctCount">0</div><div>Correct</div></div>
+                <div class="stat-item"><div class="stat-value" id="totalCount">0</div><div>Total</div></div>
+                <div class="stat-item"><div class="stat-value" id="percentage">0%</div><div>Score</div></div>
+            </div>
+        </div>
+
+        <!-- GRAMMAR SECTION -->
+        <div class="section">
+            <h2 class="section-title">️ Grammar - Fill in the blanks</h2>
+            
+            <!-- Question 1 -->
+            <div class="dialogue-box" id="gram-1">
+                <div class="dialogue-line"><span class="speaker">A</span> <span class="bold-word">Does</span> your sister sometimes <span class="bold-word">get</span> angry with you?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Only if I take her clothes without asking.</div>
+                <div style="margin-top: 10px; color: #22c55e;">✅ Example completed</div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="dialogue-box" id="gram-2">
+                <div class="dialogue-line"><span class="question-number">2</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Can I speak to Anna, please?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Sorry, she <input type="text" class="input-short" id="gram-2-1"> (not work) on Wednesdays.</div>
+                <div class="dialogue-line"><span class="speaker">A</span> OK, thanks. I <input type="text" class="input-short" id="gram-2-2"> (call) back tomorrow then.</div>
+                <button class="btn" onclick="checkTwoInputs('gram-2-1', 'gram-2-2', 'doesn\'t work', 'will call', 'gram-2')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="dialogue-box" id="gram-3">
+                <div class="dialogue-line"><span class="question-number">3</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> I <input type="text" class="input-short" id="gram-3-1"> (not make) anything for dinner yet.</div>
+                <div class="dialogue-line"><span class="speaker">B</span> That's OK. I'm not very hungry.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-3-1', 'haven\'t made', 'gram-3')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="dialogue-box" id="gram-4">
+                <div class="dialogue-line"><span class="question-number">4</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Have you decided what to do with your car?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Yes. I <input type="text" class="input-short" id="gram-4-1"> (sell) it next month.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-4-1', 'will sell', 'gram-4')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="dialogue-box" id="gram-5">
+                <div class="dialogue-line"><span class="question-number">5</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> How <input type="text" class="input-short" id="gram-5-1"> you <input type="text" class="input-short" id="gram-5-2"> (get) home last night?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> I <input type="text" class="input-short" id="gram-5-3"> (get) a taxi.</div>
+                <button class="btn" onclick="checkThreeInputs('gram-5-1', 'gram-5-2', 'gram-5-3', 'did', 'get', 'got', 'gram-5')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="dialogue-box" id="gram-6">
+                <div class="dialogue-line"><span class="question-number">6</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Oh dear, I'm not very good at filling in forms.</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Don't worry. I <input type="text" class="input-short" id="gram-6-1"> (help) you.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-6-1', 'will help', 'gram-6')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="dialogue-box" id="gram-7">
+                <div class="dialogue-line"><span class="question-number">7</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Did you hear about the election result?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Yes, I heard it on the news when I <input type="text" class="input-short" id="gram-7-1"> (drive) home.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-7-1', 'was driving', 'gram-7')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="dialogue-box" id="gram-8">
+                <div class="dialogue-line"><span class="question-number">8</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Soft drinks aren't very good for you, you know.</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Well, I <input type="text" class="input-short" id="gram-8-1"> (not drink) very many – just one or two cans a day.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-8-1', 'don\'t drink', 'gram-8')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="dialogue-box" id="gram-9">
+                <div class="dialogue-line"><span class="question-number">9</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> <input type="text" class="input-short" id="gram-9-1"> you ever <input type="text" class="input-short" id="gram-9-2"> (speak) to your mother about the problem?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Yes, I have. But that was a long time ago.</div>
+                <button class="btn" onclick="checkTwoInputs('gram-9-1', 'gram-9-2', 'Have', 'spoken', 'gram-9')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="dialogue-box" id="gram-10">
+                <div class="dialogue-line"><span class="question-number">10</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> I <input type="text" class="input-short" id="gram-10-1"> (come) to see you last night, but you <input type="text" class="input-short" id="gram-10-2"> (not be) at home.</div>
+                <div class="dialogue-line"><span class="speaker">B</span> No, I <input type="text" class="input-short" id="gram-10-3"> (have) dinner at my parents' house.</div>
+                <button class="btn" onclick="checkThreeInputs('gram-10-1', 'gram-10-2', 'gram-10-3', 'came', 'weren\'t', 'was having', 'gram-10')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="dialogue-box" id="gram-11">
+                <div class="dialogue-line"><span class="question-number">11</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> I'm a bit nervous about the injection, Doctor.</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Don't worry. It <input type="text" class="input-short" id="gram-11-1"> (not hurt).</div>
+                <button class="btn" onclick="checkTextAnswer('gram-11-1', 'won\'t hurt', 'gram-11')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 12 -->
+            <div class="dialogue-box" id="gram-12">
+                <div class="dialogue-line"><span class="question-number">12</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Hi, can you talk now?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Sure, I <input type="text" class="input-short" id="gram-12-1"> (not work) at the moment.</div>
+                <button class="btn" onclick="checkTextAnswer('gram-12-1', 'am not working', 'gram-12')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 13 -->
+            <div class="dialogue-box" id="gram-13">
+                <div class="dialogue-line"><span class="question-number">13</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> You look happy!</div>
+                <div class="dialogue-line"><span class="speaker">B</span> I am. They <input type="text" class="input-short" id="gram-13-1"> just <input type="text" class="input-short" id="gram-13-2"> (offer) me the job in Paris.</div>
+                <button class="btn" onclick="checkTwoInputs('gram-13-1', 'gram-13-2', 'have', 'offered', 'gram-13')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 14 -->
+            <div class="dialogue-box" id="gram-14">
+                <div class="dialogue-line"><span class="question-number">14</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> What <input type="text" class="input-short" id="gram-14-1"> you <input type="text" class="input-short" id="gram-14-2"> (do) tomorrow evening?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> Nothing. Why?</div>
+                <div class="dialogue-line"><span class="speaker">A</span> <input type="text" class="input-short" id="gram-14-3"> you <input type="text" class="input-short" id="gram-14-4"> (want) to see a film?</div>
+                <button class="btn" onclick="checkThreeInputs('gram-14-1', 'gram-14-2', 'gram-14-3', 'gram-14-4', 'are', 'doing', 'Do', 'want', 'gram-14')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <!-- Question 15 -->
+            <div class="dialogue-box" id="gram-15">
+                <div class="dialogue-line"><span class="question-number">15</span></div>
+                <div class="dialogue-line"><span class="speaker">A</span> Wow! This is a great photo. Where <input type="text" class="input-short" id="gram-15-1"> you <input type="text" class="input-short" id="gram-15-2"> (take) it?</div>
+                <div class="dialogue-line"><span class="speaker">B</span> When I <input type="text" class="input-short" id="gram-15-3"> (walk) in the Himalayas.</div>
+                <button class="btn" onclick="checkThreeInputs('gram-15-1', 'gram-15-2', 'gram-15-3', 'did', 'take', 'was walking', 'gram-15')">Check</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- VOCABULARY OPPOSITE SECTION -->
+        <div class="section">
+            <h2 class="section-title">📚 Vocabulary - Write the OPPOSITE</h2>
+            
+            <div class="sentence-row" id="vocab-1">
+                <span class="question-number">1</span>
+                <span class="question-text">Have you ever <span class="bold-word">borrowed</span> money from a friend?</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-1-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-1-input', 'lent', 'vocab-1')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-2">
+                <span class="question-number">2</span>
+                <span class="question-text">I <span class="bold-word">passed</span> my final exams last week.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-2-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-2-input', 'failed', 'vocab-2')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-3">
+                <span class="question-number">3</span>
+                <span class="question-text">Do you think Liverpool are going to <span class="bold-word">win</span> the match?</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-3-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-3-input', 'lose', 'vocab-3')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-4">
+                <span class="question-number">4</span>
+                <span class="question-text">You need to <span class="bold-word">push</span> the door to open it.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-4-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-4-input', 'pull', 'vocab-4')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-5">
+                <span class="question-number">5</span>
+                <span class="question-text">Emma always <span class="bold-word">remembers</span> people's names.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-5-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-5-input', 'forgets', 'vocab-5')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-6">
+                <span class="question-number">6</span>
+                <span class="question-text">I <span class="bold-word">sent</span> an email to my sister yesterday.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-6-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-6-input', 'received', 'vocab-6')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-7">
+                <span class="question-number">7</span>
+                <span class="question-text">What time does the plane <span class="bold-word">leave</span>?</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-7-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-7-input', 'arrive', 'vocab-7')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-8">
+                <span class="question-number">8</span>
+                <span class="question-text">The concert <span class="bold-word">starts</span> at 9.00 p.m.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-8-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-8-input', 'finishes', 'vocab-8')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-9">
+                <span class="question-number">9</span>
+                <span class="question-text">This summer I'm going to <span class="bold-word">learn</span> French in Paris.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-9-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-9-input', 'teach', 'vocab-9')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-10">
+                <span class="question-number">10</span>
+                <span class="question-text">eBay's a good website if you want to <span class="bold-word">buy</span> something.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-10-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-10-input', 'sell', 'vocab-10')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-11">
+                <span class="question-number">11</span>
+                <span class="question-text"><span class="bold-word">Turn off</span> your computer!</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-11-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-11-input', 'turn on', 'vocab-11')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-12">
+                <span class="question-number">12</span>
+                <span class="question-text">I <span class="bold-word">found</span> my car keys in the garden.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-12-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-12-input', 'lost', 'vocab-12')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-13">
+                <span class="question-number">13</span>
+                <span class="question-text">Maria's very good at <span class="bold-word">breaking</span> things.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-13-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-13-input', 'making', 'vocab-13')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-14">
+                <span class="question-number">14</span>
+                <span class="question-text">Do you think I'll <span class="bold-word">catch</span> the five o'clock train if I leave now?</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-14-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-14-input', 'miss', 'vocab-14')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-15">
+                <span class="question-number">15</span>
+                <span class="question-text">I'll <span class="bold-word">pick</span> Tom <span class="bold-word">up</span> at the airport at six o'clock.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-15-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-15-input', 'drop off', 'vocab-15')">Check</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="sentence-row" id="vocab-16">
+                <span class="question-number">16</span>
+                <span class="question-text">This video is taking ages to <span class="bold-word">download</span>.</span><br>
+                <strong>Opposite:</strong> <input type="text" class="input-short" id="vocab-16-input">
+                <button class="btn" onclick="checkTextAnswer('vocab-16-input', 'upload', 'vocab-16')">Check</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let correctAnswers = 0;
+        let totalQuestions = 0;
+        const answeredQuestions = new Set();
+
+        function countTotalQuestions() {
+            const sections = document.querySelectorAll('.dialogue-box, .sentence-row');
+            totalQuestions = sections.length - 1; // Minus example
+            document.getElementById('totalCount').textContent = totalQuestions;
+        }
+
+        function checkTextAnswer(inputId, correctAnswer, questionId) {
+            if (answeredQuestions.has(questionId)) return;
+            
+            const input = document.getElementById(inputId);
+            const question = document.getElementById(questionId);
+            const feedback = question.querySelector('.feedback');
+            
+            const userAnswer = input.value.trim().toLowerCase();
+            
+            if (!userAnswer) {
+                feedback.textContent = '⚠️ Please type an answer!';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+            
+            if (userAnswer === correctAnswer.toLowerCase()) {
+                feedback.textContent = '✅ Correct! Well done!';
+                feedback.className = 'feedback correct';
+                input.style.borderColor = '#22c55e';
+                correctAnswers++;
+            } else {
+                feedback.textContent = ` Incorrect. The answer is: "${correctAnswer}"`;
+                feedback.className = 'feedback incorrect';
+                input.style.borderColor = '#ef4444';
+            }
+            
+            answeredQuestions.add(questionId);
+            updateProgress();
+        }
+
+        function checkTwoInputs(id1, id2, ans1, ans2, questionId) {
+            if (answeredQuestions.has(questionId)) return;
+            
+            const inp1 = document.getElementById(id1);
+            const inp2 = document.getElementById(id2);
+            const question = document.getElementById(questionId);
+            const feedback = question.querySelector('.feedback');
+            
+            const val1 = inp1.value.trim().toLowerCase();
+            const val2 = inp2.value.trim().toLowerCase();
+            
+            if (!val1 || !val2) {
+                feedback.textContent = '⚠️ Fill in both blanks!';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+            
+            if (val1 === ans1.toLowerCase() && val2 === ans2.toLowerCase()) {
+                feedback.textContent = '✅ Correct!';
+                feedback.className = 'feedback correct';
+                inp1.style.borderColor = '#22c55e';
+                inp2.style.borderColor = '#22c55e';
+                correctAnswers++;
+            } else {
+                feedback.textContent = ` Incorrect. Answers: "${ans1}", "${ans2}"`;
+                feedback.className = 'feedback incorrect';
+                inp1.style.borderColor = '#ef4444';
+                inp2.style.borderColor = '#ef4444';
+            }
+            
+            answeredQuestions.add(questionId);
+            updateProgress();
+        }
+
+        function checkThreeInputs(id1, id2, id3, ans1, ans2, ans3, questionId) {
+            if (answeredQuestions.has(questionId)) return;
+            
+            const inp1 = document.getElementById(id1);
+            const inp2 = document.getElementById(id2);
+            const inp3 = document.getElementById(id3);
+            const question = document.getElementById(questionId);
+            const feedback = question.querySelector('.feedback');
+            
+            const val1 = inp1.value.trim().toLowerCase();
+            const val2 = inp2.value.trim().toLowerCase();
+            const val3 = inp3.value.trim().toLowerCase();
+            
+            if (!val1 || !val2 || !val3) {
+                feedback.textContent = '⚠️ Fill in all blanks!';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+            
+            if (val1 === ans1.toLowerCase() && val2 === ans2.toLowerCase() && val3 === ans3.toLowerCase()) {
+                feedback.textContent = '✅ Correct!';
+                feedback.className = 'feedback correct';
+                inp1.style.borderColor = '#22c55e';
+                inp2.style.borderColor = '#22c55e';
+                inp3.style.borderColor = '#22c55e';
+                correctAnswers++;
+            } else {
+                feedback.textContent = ` Incorrect. Answers: "${ans1}", "${ans2}", "${ans3}"`;
+                feedback.className = 'feedback incorrect';
+                inp1.style.borderColor = '#ef4444';
+                inp2.style.borderColor = '#ef4444';
+                inp3.style.borderColor = '#ef4444';
+            }
+            
+            answeredQuestions.add(questionId);
+            updateProgress();
+        }
+
+        function checkFourInputs(id1, id2, id3, id4, ans1, ans2, ans3, ans4, questionId) {
+            if (answeredQuestions.has(questionId)) return;
+            
+            const inp1 = document.getElementById(id1);
+            const inp2 = document.getElementById(id2);
+            const inp3 = document.getElementById(id3);
+            const inp4 = document.getElementById(id4);
+            const question = document.getElementById(questionId);
+            const feedback = question.querySelector('.feedback');
+            
+            const val1 = inp1.value.trim().toLowerCase();
+            const val2 = inp2.value.trim().toLowerCase();
+            const val3 = inp3.value.trim().toLowerCase();
+            const val4 = inp4.value.trim().toLowerCase();
+            
+            if (!val1 || !val2 || !val3 || !val4) {
+                feedback.textContent = '⚠️ Fill in all blanks!';
+                feedback.className = 'feedback incorrect';
+                return;
+            }
+            
+            if (val1 === ans1.toLowerCase() && val2 === ans2.toLowerCase() && val3 === ans3.toLowerCase() && val4 === ans4.toLowerCase()) {
+                feedback.textContent = '✅ Correct!';
+                feedback.className = 'feedback correct';
+                inp1.style.borderColor = '#22c55e';
+                inp2.style.borderColor = '#22c55e';
+                inp3.style.borderColor = '#22c55e';
+                inp4.style.borderColor = '#22c55e';
+                correctAnswers++;
+            } else {
+                feedback.textContent = `❌ Incorrect`;
+                feedback.className = 'feedback incorrect';
+                inp1.style.borderColor = '#ef4444';
+                inp2.style.borderColor = '#ef4444';
+                inp3.style.borderColor = '#ef4444';
+                inp4.style.borderColor = '#ef4444';
+            }
+            
+            answeredQuestions.add(questionId);
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('percentage').textContent = percentage + '%';
+        }
+
+        window.addEventListener('load', countTotalQuestions);
+    </script>
+</body>
+</html>
